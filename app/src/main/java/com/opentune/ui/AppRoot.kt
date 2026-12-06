@@ -190,7 +190,7 @@ fun AppRoot(vm: PlayerViewModel) {
         com.opentune.ui.components.WhatsNewSheet(whatsNew, com.opentune.BuildConfig.VERSION_NAME, onDismiss = { whatsNew = emptyList() })
     }
     // Once a month each, after some days of use, a GitHub star or Discord invitation,
-    // sliding up above the dock; never over an update or What's new, and not
+    // sliding up above the dock; never over What's new, and not
     // straight after opening.
     var invite by remember { mutableStateOf<com.opentune.ui.components.Support.Invite?>(null) }
     var askStar by remember { mutableStateOf(false) }
