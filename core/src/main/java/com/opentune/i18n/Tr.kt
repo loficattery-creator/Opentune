@@ -51,8 +51,11 @@ object Tr {
         return displayTraditional(translated)
     }
 
-    private fun displayTraditional(value: String): String =
+    /** Converts visible text at the UI boundary when Traditional Chinese is selected. */
+    fun display(value: String): String =
         if (language == "zh-TW") TaiwanChinese.toTraditional(value) else value
+
+    private fun displayTraditional(value: String): String = display(value)
 
     /** [template] in the current language, with `{0}`, `{1}`… replaced by [args] in order. */
     fun f(template: String, vararg args: Any?): String = displayTraditional(fill(t(template), args))
