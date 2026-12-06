@@ -207,6 +207,7 @@ fun LyricsView(
                             when (found) {
                                 is Lyrics.Synced -> found.lines.filter { it.text.isNotBlank() }.map { it.text.trim() to it.startMs }
                                 is Lyrics.Plain -> found.text.lines().map { it.trim() }.filter { it.isNotEmpty() }.map { it to -1L }
+                                else -> emptyList()
                             }
                         }
                         val lines = remember(timed) { timed.map { it.first } }
