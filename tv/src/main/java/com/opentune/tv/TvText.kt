@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -20,7 +21,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import com.opentune.i18n.Tr
-import com.opentune.i18n.TaiwanChinese
 
 /*
  * The TV app's Text and Icon: Material's, with the words in the TV's language (see com.opentune.i18n.Tr).
@@ -77,12 +77,14 @@ fun Text(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     style: TextStyle = LocalTextStyle.current,
 ) = androidx.compose.material3.Text(
-    text = if (Tr.language == "zh-TW") AnnotatedString(
-        text = TaiwanChinese.toTraditional(text.text),
-        spanStyles = text.spanStyles,
-        paragraphStyles = text.paragraphStyles,
-        annotations = text.annotations,
-    ) else text,
+    text = buildAnnotatedString {
+        append(Tr.display(text.text))
+        text.spanStyles.forEach { addStyle(it.item, it.start, it.end) }
+        text.paragraphStyles.forEach { addStyle(it.item, it.start, it.end) }
+        text.getStringAnnotations(0, text.length).forEach {
+            addStringAnnotation(it.tag, it.item, it.start, it.end)
+        }
+    }
     modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
     fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing, textDecoration = textDecoration,
     textAlign = textAlign, lineHeight = lineHeight, overflow = overflow, softWrap = softWrap, maxLines = maxLines,
