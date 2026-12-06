@@ -20,7 +20,7 @@ After approval puts the workflow on the default branch, open **Actions → Prepa
 
 - `signed-apk`: signed APKs for GitHub, Obtainium, IzzyOnDroid or other APK stores.
 - `fdroid-unsigned`: one unsigned APK, plus a source-pinned F-Droid recipe for review. F-Droid builds from source and signs its own packages; the unsigned APK itself is not an official-store submission.
-- `play-bundle`: signed Android App Bundle for Play review. The present app includes an in-app APK updater and `REQUEST_INSTALL_PACKAGES`; prepare a Play-specific distribution that removes those before Play submission. Music-service usage and the listing must also meet Play's policies.
+- `play-bundle`: signed Android App Bundle for Play review. This fork removes the in-app APK updater and `REQUEST_INSTALL_PACKAGES`; APK updates are installed manually from GitHub Releases. Music-service usage and the listing must also meet Play's policies.
 
 Download the artifact: it includes APK/AAB, SHA256SUMS.txt, Fastlane listing files/images, a version manifest, the exact source commit and publishing instructions. Signed options require the existing `OPENTUNE_KEYSTORE_BASE64`, `OPENTUNE_KEYSTORE_PASSWORD`, `OPENTUNE_KEY_ALIAS`, and `OPENTUNE_KEY_PASSWORD` secrets. No signing key is included in artifacts. Never substitute a new signing key for an already-distributed app.
 
