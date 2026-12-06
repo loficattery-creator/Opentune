@@ -59,6 +59,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.opentune.data.model.Song
+import com.opentune.i18n.Tr
+import com.opentune.i18n.TaiwanChinese
 import com.opentune.ui.components.FloatingCard
 import com.opentune.ui.components.SheetButton
 import com.opentune.ui.components.SheetTone
@@ -82,6 +84,11 @@ object LyricCard {
     fun height(story: Boolean) = if (story) STORY_HEIGHT else HEIGHT
 
     fun draw(cover: Bitmap?, lines: List<String>, title: String, artist: String, story: Boolean = false): Bitmap {
+        // Shared lyric cards are a visible output surface too; convert only the script,
+        // leaving lyrics and metadata otherwise untouched in every language.
+        val displayLines = if (Tr.language == "zh-TW") lines.map(TaiwanChinese::toTraditional) else lines
+        val displayTitle = if (Tr.language == "zh-TW") TaiwanChinese.toTraditional(title) else title
+        val displayArtist = if (Tr.language == "zh-TW") TaiwanChinese.toTraditional(artist) else artist
         val w = WIDTH.toFloat()
         val h = height(story).toFloat()
         val out = Bitmap.createBitmap(WIDTH, height(story), Bitmap.Config.ARGB_8888)
@@ -129,8 +136,8 @@ object LyricCard {
         val artistPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = soft; textSize = w * 0.03f }
         val textX = if (square != null) thumbRect.right + w * 0.035f else margin
         val textMax = w - textX - margin
-        c.drawText(TextUtils.ellipsize(title, titlePaint, textMax, TextUtils.TruncateAt.END).toString(), textX, footTop + thumb * 0.44f, titlePaint)
-        c.drawText(TextUtils.ellipsize(artist, artistPaint, textMax, TextUtils.TruncateAt.END).toString(), textX, footTop + thumb * 0.84f, artistPaint)
+        c.drawText(TextUtils.ellipsize(displayTitle, titlePaint, textMax, TextUtils.TruncateAt.END).toString(), textX, footTop + thumb * 0.44f, titlePaint)
+        c.drawText(TextUtils.ellipsize(displayArtist, artistPaint, textMax, TextUtils.TruncateAt.END).toString(), textX, footTop + thumb * 0.84f, artistPaint)
 
         // The lines, as large as fits, each its own paragraph so a wrapped line still reads as one.
         val area = RectF(margin, brandY + brandH + h * 0.03f, w - margin, footTop - h * 0.04f)
@@ -141,7 +148,7 @@ object LyricCard {
         while (true) {
             linePaint.textSize = size
             gap = size * 0.42f
-            layouts = lines.map { line ->
+            layouts = displayLines.map { line ->
                 StaticLayout.Builder.obtain(line, 0, line.length, linePaint, area.width().toInt())
                     .setAlignment(Layout.Alignment.ALIGN_NORMAL)
                     .setLineSpacing(0f, 1.04f)
