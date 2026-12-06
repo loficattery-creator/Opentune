@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import com.opentune.i18n.Tr
+import com.opentune.i18n.TaiwanChinese
 
 /*
  * The TV app's Text and Icon: Material's, with the words in the TV's language (see com.opentune.i18n.Tr).
@@ -54,7 +55,7 @@ fun Text(
     minLines = minLines, onTextLayout = onTextLayout, style = style,
 )
 
-/** Styled text is shown as it is: its spans are tied to the English wording's positions. */
+/** Convert only the text while retaining span, paragraph, and string/link annotations. */
 @Composable
 fun Text(
     text: AnnotatedString,
@@ -76,7 +77,12 @@ fun Text(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     style: TextStyle = LocalTextStyle.current,
 ) = androidx.compose.material3.Text(
-    text = if (text.spanStyles.isEmpty() && text.paragraphStyles.isEmpty()) AnnotatedString(Tr.t(text.text)) else text,
+    text = if (Tr.language == "zh-TW") AnnotatedString(
+        text = TaiwanChinese.toTraditional(text.text),
+        spanStyles = text.spanStyles,
+        paragraphStyles = text.paragraphStyles,
+        annotations = text.annotations,
+    ) else text,
     modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
     fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing, textDecoration = textDecoration,
     textAlign = textAlign, lineHeight = lineHeight, overflow = overflow, softWrap = softWrap, maxLines = maxLines,
