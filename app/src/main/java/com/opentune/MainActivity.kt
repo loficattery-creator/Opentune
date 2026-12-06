@@ -95,7 +95,6 @@ class MainActivity : ComponentActivity() {
                     }
                     }
                     com.opentune.ui.account.ConfirmPairing()
-                    }
                 }
             }
         }
