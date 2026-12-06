@@ -125,8 +125,8 @@ class LrcParserTest {
                 LyricLine(
                     startMs = 1_000L,
                     endMs = 2_000L,
-                    text = "这是一个软件",
-                    words = listOf(LyricWord("这是", 1_000L, 1_400L), LyricWord("一个软件", 1_400L, 2_000L)),
+                    text = "这是一个视频",
+                    words = listOf(LyricWord("这是", 1_000L, 1_400L), LyricWord("一个视频", 1_400L, 2_000L)),
                     wordSynced = true,
                 ),
                 LyricLine(2_000L, 3_000L, "君の歌", emptyList(), false),
@@ -136,8 +136,8 @@ class LrcParserTest {
             source = "test",
         )
         val converted = original.toTaiwanTraditional() as Lyrics.Synced
-        assertEquals("這是一個軟體", converted.lines[0].text)
-        assertEquals(listOf("這是", "一個軟體"), converted.lines[0].words.map { it.text })
+        assertEquals("這是一個視頻", converted.lines[0].text)
+        assertEquals(listOf("這是", "一個視頻"), converted.lines[0].words.map { it.text })
         assertEquals(listOf(1_000L, 1_400L), converted.lines[0].words.map { it.startMs })
         assertEquals("君の歌", converted.lines[1].text)
         assertEquals("사랑해", converted.lines[2].text)
