@@ -84,6 +84,9 @@ fun Text(
         text.getStringAnnotations(0, text.length).forEach {
             addStringAnnotation(it.tag, it.item, it.start, it.end)
         }
+        text.getLinkAnnotations(0, text.length).forEach {
+            addLink(it.item, it.start, it.end)
+        }
     },
     modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
     fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing, textDecoration = textDecoration,
