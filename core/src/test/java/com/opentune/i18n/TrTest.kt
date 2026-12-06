@@ -17,6 +17,19 @@ class TrTest {
         assertEquals("5 albums", Tr.f("{0} albums", 5))
     }
 
+    @Test fun convertsEveryDisplayedChineseStringWhenTraditionalChineseIsSelected() {
+        Tr.useTable("zh-TW", emptyMap())
+        assertEquals("搜索音乐和视频", Tr.t("搜索音乐和视频").let { TaiwanChinese.toTraditional(it) })
+        assertEquals("Hello 日本語 한국어", Tr.t("Hello 日本語 한국어"))
+    }
+
+    @Test fun convertsTranslatedDynamicContentWithoutChangingNonChineseText() {
+        Tr.useTable("zh-TW", mapOf("Search" to "搜索", "Song" to "歌曲"))
+        assertEquals("搜尋", Tr.t("Search"))
+        assertEquals("歌曲", Tr.t("Song"))
+        assertEquals("Artist 日本語", Tr.t("Artist 日本語"))
+    }
+
     @Test fun fillLeavesBracesThatAreNotPlaces() {
         assertEquals("{x} and {9} stay, 1 fills", Tr.fill("{x} and {9} stay, {0} fills", arrayOf(1)))
         assertEquals("null", Tr.fill("{0}", arrayOf(null)))
