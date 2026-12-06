@@ -13,10 +13,10 @@ object TaiwanChinese {
                 script == Character.UnicodeScript.HANGUL
         }) return value
         val transliteratorClass = try {
-            Class.forName("android.icu.text.Transliterator")
-        } catch (_: ClassNotFoundException) {
-            // Desktop JVM uses ICU4J; Android provides the equivalent ICU API.
+            // JVM unit tests use ICU4J; Android production uses the platform ICU API.
             Class.forName("com.ibm.icu.text.Transliterator")
+        } catch (_: ClassNotFoundException) {
+            Class.forName("android.icu.text.Transliterator")
         }
         val transliterator = transliteratorClass
             .getMethod("getInstance", String::class.java)
