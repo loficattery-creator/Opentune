@@ -44,9 +44,12 @@ object Tr {
         language = resolved
     }
 
-    /** [english] in the current language. */
-    fun t(english: String): String = if (table.isEmpty()) english else
-        table[english] ?: traditionalFallback[english]?.let { com.opentune.i18n.TaiwanChinese.toTaiwanUiText(it) } ?: english
+    /** [english] in the current language. Chinese content is script-converted at the final display boundary. */
+    fun t(english: String): String {
+        val translated = if (table.isEmpty()) english else
+            table[english] ?: traditionalFallback[english]?.let { TaiwanChinese.toTaiwanUiText(it) } ?: english
+        return if (language == "zh-TW") TaiwanChinese.toTraditional(translated) else translated
+    }
 
     /** [template] in the current language, with `{0}`, `{1}`… replaced by [args] in order. */
     fun f(template: String, vararg args: Any?): String = fill(t(template), args)
