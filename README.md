@@ -58,8 +58,8 @@ and in the browser. Sign in only if you want your likes and playlists.
 | **iPhone, iPad** (early build) | Through SideStore or AltStore, with your own Apple ID. [Steps](docs/install.md#iphone-and-ipad) |
 
 On Android, `arm64-v8a` fits almost every recent phone and `universal` runs on
-anything. Each release lists the SHA-256 checksums of its files, and the app
-checks for updates once a day and can update itself.
+anything. Each release lists the SHA-256 checksums of its files. Install newer versions
+manually from the GitHub Releases page.
 
 ## What it does
 
