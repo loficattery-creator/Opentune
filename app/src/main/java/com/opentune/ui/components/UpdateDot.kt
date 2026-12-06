@@ -11,23 +11,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.opentune.data.UpdateCheck
 
-/** Whether a newer release is waiting to be installed, the one [UpdateDot] marks. */
+/** Kept for callers that still compose the former update indicator. */
 @Composable
-fun updatePending(): Boolean {
-    val pending by UpdateCheck.pending.collectAsState()
-    return pending != null
-}
+fun updatePending(): Boolean = false
 
-/** The small red dot that marks the way to a waiting update. */
+/** The small status dot; no updater state or download flow is attached. */
 @Composable
 fun UpdateDot(modifier: Modifier = Modifier, size: Dp = 9.dp) {
     Box(
@@ -38,13 +32,12 @@ fun UpdateDot(modifier: Modifier = Modifier, size: Dp = 9.dp) {
     )
 }
 
-/** [content] with an [UpdateDot] on its top right corner while an update waits. */
+/** Compatibility wrapper; update indicators remain hidden after updater removal. */
 @Composable
 fun WithUpdateDot(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    val show = updatePending()
     Box(modifier) {
         content()
-        AnimatedVisibility(show, Modifier.align(Alignment.TopEnd), enter = scaleIn(), exit = scaleOut()) {
+        AnimatedVisibility(false, Modifier.align(Alignment.TopEnd), enter = scaleIn(), exit = scaleOut()) {
             UpdateDot(size = 12.dp)
         }
     }
