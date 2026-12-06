@@ -48,11 +48,14 @@ object Tr {
     fun t(english: String): String {
         val translated = if (table.isEmpty()) english else
             table[english] ?: traditionalFallback[english]?.let { TaiwanChinese.toTaiwanUiText(it) } ?: english
-        return if (language == "zh-TW") TaiwanChinese.toTraditional(translated) else translated
+        return displayTraditional(translated)
     }
 
+    private fun displayTraditional(value: String): String =
+        if (language == "zh-TW") TaiwanChinese.toTraditional(value) else value
+
     /** [template] in the current language, with `{0}`, `{1}`… replaced by [args] in order. */
-    fun f(template: String, vararg args: Any?): String = fill(t(template), args)
+    fun f(template: String, vararg args: Any?): String = displayTraditional(fill(t(template), args))
 
     internal fun fill(text: String, args: Array<out Any?>): String {
         if (args.isEmpty() || '{' !in text) return text
