@@ -147,7 +147,7 @@ class LrcParserTest {
 
     @Test
     fun convertsPlainChineseLyricsWithoutChangingLineBreaks() {
-        val plain = Lyrics.Plain("这是第一行\\n这是第二行", "test").toTaiwanTraditional() as Lyrics.Plain
+        val plain = Lyrics.Plain("这是第一行\n这是第二行", "test").toTaiwanTraditional() as Lyrics.Plain
         assertEquals("這是第一行\\n這是第二行", plain.text)
     }
 
