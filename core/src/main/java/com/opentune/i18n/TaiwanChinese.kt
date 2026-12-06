@@ -12,8 +12,12 @@ object TaiwanChinese {
             script == Character.UnicodeScript.HIRAGANA || script == Character.UnicodeScript.KATAKANA ||
                 script == Character.UnicodeScript.HANGUL
         }) return value
-        val traditional = android.icu.text.Transliterator.getInstance("Simplified-Traditional").transliterate(value)
-        return traditional
+        return android.icu.text.Transliterator.getInstance("Simplified-Traditional").transliterate(value)
+    }
+
+    /** Adds Taiwan wording corrections for interface text, not for song lyrics. */
+    fun toTaiwanUiText(value: String): String =
+        toTraditional(value)
             .replace("軟件", "軟體")
             .replace("視頻", "影片")
             .replace("網絡", "網路")
@@ -30,5 +34,4 @@ object TaiwanChinese {
             .replace("設置", "設定")
             .replace("設備", "裝置")
             .replace("鼠標", "滑鼠")
-    }
 }
