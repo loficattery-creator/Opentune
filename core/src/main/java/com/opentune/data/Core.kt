@@ -62,6 +62,11 @@ object Core {
         com.opentune.data.audiobooks.Audiobooks.init(app)
         com.opentune.data.radio.Radio.init(app)
         if (phone) {
+            // Cancel the legacy updater's persisted WorkManager job and clear its cached APKs/preferences.
+            runCatching { androidx.work.WorkManager.getInstance(app).cancelUniqueWork("update-check") }
+            java.io.File(app.cacheDir, "updates").takeIf { it.exists() }?.deleteRecursively()
+            app.deleteSharedPreferences("updates")
+            app.deleteSharedPreferences("update-lock")
             com.opentune.data.addons.AddonRefreshWorker.schedule(app)
             com.opentune.data.releases.NewReleases.init(app)
             com.opentune.data.Usage.init(app)
