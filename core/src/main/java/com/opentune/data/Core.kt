@@ -64,7 +64,7 @@ object Core {
         if (phone) {
             // Cancel the legacy updater's persisted WorkManager job and clear its cached APKs/preferences.
             runCatching { androidx.work.WorkManager.getInstance(app).cancelUniqueWork("update-check") }
-            java.io.File(app.cacheDir, "updates").takeIf { it.exists() }?.deleteRecursively()
+            java.io.File(app.cacheDir, "updates").takeIf { it.exists() }?.let { dir -> Thread { dir.deleteRecursively() }.start() }
             app.deleteSharedPreferences("updates")
             app.deleteSharedPreferences("update-lock")
             com.opentune.data.addons.AddonRefreshWorker.schedule(app)
