@@ -26,6 +26,7 @@ object Tr {
     )
 
     @Volatile private var table: Map<String, String> = emptyMap()
+    @Volatile private var traditionalFallback: Map<String, String> = emptyMap()
     @Volatile var language: String = "en"
         private set
     private var context: Context? = null
@@ -39,11 +40,13 @@ object Tr {
         val resolved = resolve(tag.ifBlank { systemTag() })
         if (resolved == language && (resolved == "en" || table.isNotEmpty())) return
         table = if (resolved == "en") emptyMap() else load(context, resolved)
+        traditionalFallback = if (resolved == "zh-TW") load(context, "zh-CN") else emptyMap()
         language = resolved
     }
 
     /** [english] in the current language. */
-    fun t(english: String): String = if (table.isEmpty()) english else table[english] ?: english
+    fun t(english: String): String = if (table.isEmpty()) english else
+        table[english] ?: traditionalFallback[english]?.let(com.opentune.i18n.TaiwanChinese::toTraditional) ?: english
 
     /** [template] in the current language, with `{0}`, `{1}`… replaced by [args] in order. */
     fun f(template: String, vararg args: Any?): String = fill(t(template), args)
@@ -90,5 +93,9 @@ object Tr {
     }.onFailure { Log.w("Tr", "No translations for $tag", it) }.getOrDefault(emptyMap())
 
     /** For tests: translations given directly. */
-    internal fun useTable(tag: String, entries: Map<String, String>) { table = entries; language = tag }
+    internal fun useTable(tag: String, entries: Map<String, String>) {
+        table = entries
+        traditionalFallback = emptyMap()
+        language = tag
+    }
 }
