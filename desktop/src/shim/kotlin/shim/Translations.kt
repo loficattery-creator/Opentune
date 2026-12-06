@@ -7,6 +7,9 @@ package com.opentune.i18n
 object Tr {
     fun t(english: String): String = english
 
+    /** Desktop currently uses English; shared text boundary remains a no-op. */
+    fun display(value: String): String = value
+
     /** [template] with `{0}`, `{1}`… replaced by [args] in order. */
     fun f(template: String, vararg args: Any?): String {
         if (args.isEmpty() || '{' !in template) return template
