@@ -28,6 +28,7 @@ class TrTest {
         assertEquals("搜索", Tr.t("Search"))
         assertEquals("歌曲", Tr.t("Song"))
         assertEquals("Artist 日本語", Tr.t("Artist 日本語"))
+        assertEquals("歌曲：音樂", Tr.f("Song: {0}", "音乐"))
     }
 
     @Test fun fillLeavesBracesThatAreNotPlaces() {
