@@ -24,7 +24,7 @@ class TrTest {
     }
 
     @Test fun convertsTranslatedDynamicContentWithoutChangingNonChineseText() {
-        Tr.useTable("zh-TW", mapOf("Search" to "搜索", "Song" to "歌曲"))
+        Tr.useTable("zh-TW", mapOf("Search" to "搜索", "Song" to "歌曲", "Song: {0}" to "歌曲：{0}"))
         assertEquals("搜索", Tr.t("Search"))
         assertEquals("歌曲", Tr.t("Song"))
         assertEquals("Artist 日本語", Tr.t("Artist 日本語"))
