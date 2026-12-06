@@ -146,7 +146,8 @@ fun LyricsView(
     var shareStartAt by remember { mutableStateOf(-1) }
     // Synced lines picked for a lyric card, by index; picking starts with a
     // long press on a line (or the share button) and ends with Cancel or Share.
-    val syncedLines = ((state as? LyricsState.Found)?.lyrics as? Lyrics.Synced)?.lines
+    val displayLyrics = remember(state) { (state as? LyricsState.Found)?.lyrics?.toTaiwanTraditional() }
+    val syncedLines = (displayLyrics as? Lyrics.Synced)?.lines
     val selection = remember(syncedLines) { androidx.compose.runtime.mutableStateListOf<Int>() }
     // The picked lines handed to the card sheet, frozen when Share was pressed.
     var sharingPicked by remember { mutableStateOf<Pair<com.opentune.data.model.Song, List<String>>?>(null) }
@@ -161,7 +162,7 @@ fun LyricsView(
             is LyricsState.NotFound -> Box(Modifier.fillMaxSize(), Alignment.Center) {
                 MessageState(Icons.Rounded.Lyrics, "No lyrics for this one", message = "None of your lyrics sources has this track yet. You can change them in Settings › Lyrics sources.")
             }
-            is LyricsState.Found -> when (val lyrics = state.lyrics) {
+            is LyricsState.Found -> when (val lyrics = displayLyrics ?: state.lyrics) {
                 is Lyrics.Synced ->
                     if (synced) SyncedLyrics(
                         lyrics.lines, position, onSeek, blur, lyrics.source, onSyncLine, playing, seeks,
@@ -178,7 +179,7 @@ fun LyricsView(
                 is Lyrics.Plain -> PlainLyrics(lyrics.text, lyrics.source)
             }
         }
-        val found = (state as? LyricsState.Found)?.lyrics
+        val found = displayLyrics
         if (found != null) {
             val haptics = com.opentune.ui.components.rememberHaptics()
             AnimatedVisibility(
