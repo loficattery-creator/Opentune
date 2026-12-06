@@ -30,9 +30,9 @@ builds signed APKs and publishes them as a GitHub release
 (`.github/workflows/release.yml`). Release signing uses the repository
 secrets `OPENTUNE_KEYSTORE_BASE64`, `OPENTUNE_KEYSTORE_PASSWORD`,
 `OPENTUNE_KEY_ALIAS` and `OPENTUNE_KEY_PASSWORD` when they're set, and the
-debug key otherwise. Set the secrets before the first release: the in-app
-updater can only install a release signed with the same key as the copy
-already on the phone, and a CI runner's debug key changes from run to run.
+debug key otherwise. Set the secrets before the first release: Android accepts a manual APK upgrade
+only when it is signed with the same key as the installed copy, and a CI runner's
+debug key changes from run to run.
 
 ## Project layout
 
