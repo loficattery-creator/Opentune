@@ -142,6 +142,7 @@ sourceSets {
             include("com/opentune/desktop/**", "com/opentune/core/**", "shim/**")
             include(sharedFromCore.filter { it.endsWith(".kt") || it.endsWith("**") })
             include(sharedFromApp)
+            include("com/opentune/i18n/TaiwanChinese.kt")
         }
         java {
             srcDir(coreSources)
@@ -207,6 +208,8 @@ dependencies {
     implementation("io.ktor:ktor-client-content-negotiation:3.5.2")
     implementation("io.ktor:ktor-serialization-kotlinx-json:3.5.2")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    // ICU transliteration for shared lyrics on the JVM desktop build.
+    implementation("com.ibm.icu:icu4j:77.1")
 
     // Stream addresses, as on the phone: NewPipe, with core's patched helper.
     implementation(files(newPipeForDesktop))
