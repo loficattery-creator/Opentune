@@ -46,7 +46,7 @@ object Tr {
 
     /** [english] in the current language. */
     fun t(english: String): String = if (table.isEmpty()) english else
-        table[english] ?: traditionalFallback[english]?.let { com.opentune.i18n.TaiwanChinese.toTraditional(it) } ?: english
+        table[english] ?: traditionalFallback[english]?.let { com.opentune.i18n.TaiwanChinese.toTaiwanUiText(it) } ?: english
 
     /** [template] in the current language, with `{0}`, `{1}`… replaced by [args] in order. */
     fun f(template: String, vararg args: Any?): String = fill(t(template), args)
