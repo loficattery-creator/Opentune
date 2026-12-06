@@ -80,34 +80,7 @@ sealed interface Lyrics {
  * are retained; only the visible text fields are converted.
  */
 fun Lyrics.toTaiwanTraditional(): Lyrics {
-    fun convert(value: String): String {
-        if (value.none { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }) return value
-        // Japanese lyrics contain Han too; their kana are a reliable signal to leave them alone.
-        if (value.any {
-            val script = Character.UnicodeScript.of(it.code)
-            script == Character.UnicodeScript.HIRAGANA || script == Character.UnicodeScript.KATAKANA ||
-                script == Character.UnicodeScript.HANGUL
-        }) return value
-        val traditional = android.icu.text.Transliterator.getInstance("Simplified-Traditional").transliterate(value)
-        // Prefer Taiwan terminology where a literal character conversion is not enough.
-        return traditional
-            .replace("軟件", "軟體")
-            .replace("視頻", "影片")
-            .replace("網絡", "網路")
-            .replace("默認", "預設")
-            .replace("文件夾", "資料夾")
-            .replace("文件", "檔案")
-            .replace("用戶", "使用者")
-            .replace("賬號", "帳號")
-            .replace("歌單", "播放清單")
-            .replace("播放列表", "播放清單")
-            .replace("音頻", "音訊")
-            .replace("搜索", "搜尋")
-            .replace("質量", "品質")
-            .replace("設置", "設定")
-            .replace("設備", "裝置")
-            .replace("鼠標", "滑鼠")
-    }
+    fun convert(value: String): String = com.opentune.i18n.TaiwanChinese.toTraditional(value)
     return when (this) {
         is Lyrics.Plain -> copy(text = convert(text))
         is Lyrics.Synced -> copy(
