@@ -12,6 +12,8 @@ import com.opentune.data.local.LocalMusic
 import com.opentune.data.model.QueueTier
 import com.opentune.data.model.Song
 import com.opentune.data.subsonic.Subsonic
+import com.opentune.i18n.TaiwanChinese
+import com.opentune.i18n.Tr
 import com.opentune.data.radio.Radio
 import androidx.media3.common.MimeTypes
 
@@ -75,6 +77,9 @@ fun cacheKeyOf(uri: Uri): String? = videoIdOf(uri)?.let { id ->
     externalStreamKeyOf(uri)?.let { "$id:external:$it" } ?: if (isUpgradedUri(uri)) "$id:hq" else id
 }
 
+private fun displayMetadata(value: String?): String? =
+    value?.let { if (Tr.language == "zh-TW") TaiwanChinese.toTraditional(it) else it }
+
 private const val QUALITY_PARAM = "q"
 private const val QUALITY_UPGRADED = "hq"
 
@@ -85,15 +90,15 @@ fun Song.toMediaItem(): MediaItem =
         .apply { if (Radio.isRadio(videoId) && Radio.station(videoId)?.hls == true) setMimeType(MimeTypes.APPLICATION_M3U8) }
         .setMediaMetadata(
             MediaMetadata.Builder()
-                .setTitle(title)
-                .setArtist(artist)
+                 .setTitle(displayMetadata(title))
+                .setArtist(displayMetadata(artist))
                 // A downloaded cover keeps the notification and lock screen right offline.
                 .setArtworkUri(Downloads.artFor(videoId)?.let(Uri::fromFile) ?: Subsonic.resolveCover(thumbnailUrl)?.let(Uri::parse))
-                .setAlbumTitle(albumName)
+                .setAlbumTitle(displayMetadata(albumName))
                 .setExtras(
                     Bundle().apply {
                         putString(EXTRA_DURATION_TEXT, durationText)
-                        putString(EXTRA_ALBUM, albumName)
+                        putString(EXTRA_ALBUM, displayMetadata(albumName))
                         // The cover as the song stores it: a server's carries no credentials.
                         putString(EXTRA_THUMB, thumbnailUrl)
                         isExplicit?.let { putBoolean(EXTRA_EXPLICIT, it) }
