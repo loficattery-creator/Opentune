@@ -28,6 +28,8 @@ import com.opentune.data.library.LibraryStore
 import com.opentune.data.model.Song
 import com.opentune.data.model.artworkAt
 import com.opentune.data.subsonic.Subsonic
+import com.opentune.i18n.TaiwanChinese
+import com.opentune.i18n.Tr
 import com.opentune.playback.toSong
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -148,6 +150,9 @@ open class NowPlayingWidget : AppWidgetProvider() {
             }
         }
 
+        private fun displayContent(context: Context, value: String): String =
+            if (Tr.language == "zh-TW") TaiwanChinese.toTraditional(value) else value
+
         private fun render(context: Context, state: State) {
             val manager = AppWidgetManager.getInstance(context)
             val cover = coverFile(context).takeIf {
@@ -167,8 +172,8 @@ open class NowPlayingWidget : AppWidgetProvider() {
                     val width = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300)
                     val compact = provider == NowPlayingWidget::class.java
                     val empty = state.videoId == null
-                    views.setTextViewText(R.id.widget_title, if (empty) context.getString(R.string.widget_nothing_playing) else state.title)
-                    views.setTextViewText(R.id.widget_artist, if (empty) context.getString(R.string.widget_open) else state.artist)
+                    views.setTextViewText(R.id.widget_title, if (empty) context.getString(R.string.widget_nothing_playing) else displayContent(context, state.title))
+                    views.setTextViewText(R.id.widget_artist, if (empty) context.getString(R.string.widget_open) else displayContent(context, state.artist))
                     if (cover != null) views.setImageViewBitmap(R.id.widget_cover, cover) else views.setImageViewResource(R.id.widget_cover, R.drawable.ic_widget_cover)
                     views.setImageViewResource(R.id.widget_play, if (state.playing) R.drawable.ic_widget_pause else R.drawable.ic_widget_play)
                     views.setContentDescription(R.id.widget_play, context.getString(if (state.playing) R.string.widget_pause else R.string.widget_play))
