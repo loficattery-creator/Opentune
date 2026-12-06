@@ -33,7 +33,6 @@ class ReleasePresentationTest {
         compose.onNodeWithText("Earlier · 0.4.14").performScrollTo().performClick()
         compose.onNodeWithText("Earlier improvement").assertExists()
         compose.onNodeWithText("Start listening").assertIsDisplayed()
-        capture("installed")
         compose.onNodeWithText("Start listening").performClick()
         assertTrue(closed)
     }
