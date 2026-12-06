@@ -103,6 +103,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import com.opentune.data.lyrics.Lyrics
+import com.opentune.data.lyrics.toTaiwanTraditional
 import com.opentune.ui.LyricsState
 import com.opentune.ui.components.MessageState
 import com.opentune.ui.components.Placeholder
