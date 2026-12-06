@@ -4,13 +4,13 @@ How to get OpenTune onto each kind of device. Back to the [README](../README.md)
 
 ## Android phones and tablets
 
-1. Open the [latest release](https://github.com/justshivv/Opentune/releases/latest)
+1. Open the [latest release](https://github.com/loficattery-creator/Opentune/releases/latest)
    and download the APK for your phone. `arm64-v8a` fits almost every phone
    from the last several years; `universal` runs on anything.
 2. Open the file and allow your browser or file manager to install apps
    when Android asks.
-3. That's it. OpenTune checks this repository for new releases once a day
-   and can update itself from Settings.
+3. OpenTune does not check for or install updates in the background. To update,
+   download a newer APK manually from this repository's GitHub Releases page.
 
 Each release lists SHA-256 checksums of its APKs in `SHA256SUMS.txt`.
 
