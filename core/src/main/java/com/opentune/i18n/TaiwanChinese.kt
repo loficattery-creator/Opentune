@@ -12,7 +12,18 @@ object TaiwanChinese {
             script == Character.UnicodeScript.HIRAGANA || script == Character.UnicodeScript.KATAKANA ||
                 script == Character.UnicodeScript.HANGUL
         }) return value
-        return android.icu.text.Transliterator.getInstance("Simplified-Traditional").transliterate(value)
+        val transliteratorClass = try {
+            Class.forName("android.icu.text.Transliterator")
+        } catch (_: ClassNotFoundException) {
+            // Desktop JVM uses ICU4J; Android provides the equivalent ICU API.
+            Class.forName("com.ibm.icu.text.Transliterator")
+        }
+        val transliterator = transliteratorClass
+            .getMethod("getInstance", String::class.java)
+            .invoke(null, "Simplified-Traditional")
+        return transliteratorClass
+            .getMethod("transliterate", String::class.java)
+            .invoke(transliterator, value) as String
     }
 
     /** Adds Taiwan wording corrections for interface text, not for song lyrics. */
