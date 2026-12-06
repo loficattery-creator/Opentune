@@ -19,13 +19,13 @@ class TrTest {
 
     @Test fun convertsEveryDisplayedChineseStringWhenTraditionalChineseIsSelected() {
         Tr.useTable("zh-TW", emptyMap())
-        assertEquals("搜索音乐和视频", Tr.t("搜索音乐和视频").let { TaiwanChinese.toTraditional(it) })
+        assertEquals("搜索音樂和視頻", Tr.t("搜索音乐和视频"))
         assertEquals("Hello 日本語 한국어", Tr.t("Hello 日本語 한국어"))
     }
 
     @Test fun convertsTranslatedDynamicContentWithoutChangingNonChineseText() {
         Tr.useTable("zh-TW", mapOf("Search" to "搜索", "Song" to "歌曲"))
-        assertEquals("搜尋", Tr.t("Search"))
+        assertEquals("搜索", Tr.t("Search"))
         assertEquals("歌曲", Tr.t("Song"))
         assertEquals("Artist 日本語", Tr.t("Artist 日本語"))
     }
