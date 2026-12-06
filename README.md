@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/justshivv/Opentune/releases/latest"><b>Download</b></a>
+  <a href="https://github.com/loficattery-creator/Opentune/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp;
   <a href="https://justshivv.github.io/Opentune/">Website</a>
   &nbsp;·&nbsp;
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/justshivv/Opentune/actions/workflows/ci.yml"><img src="https://github.com/justshivv/Opentune/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/loficattery-creator/Opentune/actions/workflows/ci.yml"><img src="https://github.com/justshivv/Opentune/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
@@ -52,7 +52,7 @@ and in the browser. Sign in only if you want your likes and playlists.
 | Where | How |
 |---|---|
 | **Android phone or tablet** | Download the APK from the [latest release](https://github.com/justshivv/Opentune/releases/latest), open it and allow the install. Android 8.0 or newer. |
-| **Android TV, Google TV** | Install `OpenTune-TV-<version>.apk` from the [releases](https://github.com/justshivv/Opentune/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
+| **Android TV, Google TV** | Install `OpenTune-TV-<version>.apk` from the [releases](https://github.com/loficattery-creator/Opentune/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
 | **Windows, macOS, Linux** | Desktop builds are attached to the [latest release](https://github.com/justshivv/Opentune/releases/latest). |
 | **Browser** | Open the [web player](https://justshivv.github.io/Opentune/player/). It needs a small companion extension. [More](docs/install.md#web-player-preview) |
 | **iPhone, iPad** (early build) | Through SideStore or AltStore, with your own Apple ID. [Steps](docs/install.md#iphone-and-ipad) |
@@ -133,7 +133,7 @@ accounts or listening history. You can turn it off under Settings › About.
 
 Questions, ideas and bug reports are welcome on
 [Discord](https://discord.gg/6udrCVh5n) and in the
-[issues](https://github.com/justshivv/Opentune/issues).
+[issues](https://github.com/loficattery-creator/Opentune/issues).
 
 ## Disclaimer
 
