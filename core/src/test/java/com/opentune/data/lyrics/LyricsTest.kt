@@ -118,6 +118,39 @@ class LrcParserTest {
         val lines = LrcParser.parse("[00:05.00]one\n[00:08.00]two\n[00:11.00]three")
         assertTrue(lines.instrumentalGaps().isEmpty())
     }
+    @Test
+    fun convertsSimplifiedChineseLyricsButKeepsOtherLanguagesAndSyncTimes() {
+        val original = Lyrics.Synced(
+            lines = listOf(
+                LyricLine(
+                    startMs = 1_000L,
+                    endMs = 2_000L,
+                    text = "这是一个软件",
+                    words = listOf(LyricWord("这是", 1_000L, 1_400L), LyricWord("一个软件", 1_400L, 2_000L)),
+                    wordSynced = true,
+                ),
+                LyricLine(2_000L, 3_000L, "君の歌", emptyList(), false),
+                LyricLine(3_000L, 4_000L, "사랑해", emptyList(), false),
+                LyricLine(4_000L, 5_000L, "Hello world", emptyList(), false),
+            ),
+            source = "test",
+        )
+        val converted = original.toTaiwanTraditional() as Lyrics.Synced
+        assertEquals("這是一個軟體", converted.lines[0].text)
+        assertEquals(listOf("這是", "一個軟體"), converted.lines[0].words.map { it.text })
+        assertEquals(listOf(1_000L, 1_400L), converted.lines[0].words.map { it.startMs })
+        assertEquals("君の歌", converted.lines[1].text)
+        assertEquals("사랑해", converted.lines[2].text)
+        assertEquals("Hello world", converted.lines[3].text)
+        assertEquals(original.lines.map { it.startMs to it.endMs }, converted.lines.map { it.startMs to it.endMs })
+    }
+
+    @Test
+    fun convertsPlainChineseLyricsWithoutChangingLineBreaks() {
+        val plain = Lyrics.Plain("这是第一行\\n这是第二行", "test").toTaiwanTraditional() as Lyrics.Plain
+        assertEquals("這是第一行\\n這是第二行", plain.text)
+    }
+
 }
 
 class TrackNameCleanerTest {
