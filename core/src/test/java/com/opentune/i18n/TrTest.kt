@@ -23,6 +23,11 @@ class TrTest {
         assertEquals("Hello 日本語 한국어", Tr.t("Hello 日本語 한국어"))
     }
 
+    @Test fun preservesTaiwanSpellingOfJayChouAfterSimplifiedConversion() {
+        assertEquals("周杰倫", TaiwanChinese.toTraditional("周杰伦"))
+        assertEquals("周杰倫", TaiwanChinese.toTraditional("周傑倫"))
+    }
+
     @Test fun convertsTranslatedDynamicContentWithoutChangingNonChineseText() {
         Tr.useTable("zh-TW", mapOf("Search" to "搜索", "Song" to "歌曲", "Song: {0}" to "歌曲：{0}"))
         assertEquals("搜索", Tr.t("Search"))

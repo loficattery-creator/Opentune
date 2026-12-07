@@ -63,6 +63,9 @@ object Player {
     val index: StateFlow<Int> = _index.asStateFlow()
     private val _playing = MutableStateFlow(false)
     val playing: StateFlow<Boolean> = _playing.asStateFlow()
+    /** Playback position sampled on the owning media thread for smooth lyric and progress updates. */
+    private val _position = MutableStateFlow(0L)
+    val position: StateFlow<Long> = _position.asStateFlow()
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
@@ -125,6 +128,20 @@ object Player {
     private var aheadJob: Job? = null
 
     init {
+        // Sample JavaFX media time on the JavaFX thread; reading currentTime from Compose
+        // can otherwise leave the lyric playhead stale on some desktop runtimes.
+        scope.launch {
+            while (true) {
+                val active = synchronized(gate) { engine }
+                when (active) {
+                    is FxEngine -> onFx {
+                        if (synchronized(gate) { engine === active }) _position.value = active.positionMs()
+                    }
+                    else -> _position.value = active?.positionMs() ?: 0L
+                }
+                delay(40)
+            }
+        }
         // A change in Settings reaches the song already playing.
         scope.launch {
             combine(AppSettings.sound, AppSettings.equalizer) { _, _ -> }.collect {
@@ -257,6 +274,7 @@ object Player {
     private fun open(i: Int) {
         val song = _queue.value.getOrNull(i) ?: return
         _index.value = i
+        _position.value = 0L
         _error.value = null
         _loading.value = true
         _quality.value = null
