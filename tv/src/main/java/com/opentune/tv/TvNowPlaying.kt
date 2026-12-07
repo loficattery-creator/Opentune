@@ -107,7 +107,7 @@ private fun PlayerBody(nav: TvNav, song: Song) {
     val repeat by p.repeat.collectAsState()
     val likedList by LibraryStore.liked.collectAsState()
     val liked = remember(likedList, song.videoId) { likedList.any { it.videoId == song.videoId } }
-    var pane by remember { mutableStateOf(Pane.Lyrics) }
+    var pane by remember { mutableStateOf(Pane.Queue) }
     val playFocus = remember { FocusRequester() }
     // Focus starts on Play/Pause: the one control most visits want.
     LaunchedEffect(Unit) { runCatching { playFocus.requestFocus() } }
