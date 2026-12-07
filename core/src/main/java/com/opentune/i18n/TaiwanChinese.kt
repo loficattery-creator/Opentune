@@ -21,9 +21,11 @@ object TaiwanChinese {
         val transliterator = transliteratorClass
             .getMethod("getInstance", String::class.java)
             .invoke(null, "Simplified-Traditional")
-        return transliteratorClass
+        val converted = transliteratorClass
             .getMethod("transliterate", String::class.java)
             .invoke(transliterator, value) as String
+        // Preserve the established Taiwan spelling of this artist name.
+        return converted.replace("周傑倫", "周杰倫")
     }
 
     /** Adds Taiwan wording corrections for interface text, not for song lyrics. */
