@@ -114,8 +114,6 @@ fun SettingsScreen(nav: TvNav) {
                 ) { remote.forget(phone) }
             }
         }
-        item { Heading("About") }
-        item { SettingRow("OpenTune for TV", "Version ${com.opentune.core.BuildConfig.VERSION_NAME}", null) {} }
     }
 }
 
