@@ -36,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -63,7 +62,6 @@ import com.opentune.data.lyrics.lyricsOffset
 import com.opentune.data.model.Song
 import com.opentune.data.settings.AppSettings
 import com.opentune.data.settings.LyricsSource
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -184,13 +182,7 @@ private fun LyricsHeader(song: Song, lyrics: Lyrics?, offset: Long) {
 
 @Composable
 private fun SyncedLyrics(song: Song, lyrics: Lyrics.Synced, offset: Long) {
-    var position by remember(song.videoId) { mutableLongStateOf(0L) }
-    LaunchedEffect(song.videoId) {
-        while (true) {
-            position = Player.positionMs()
-            delay(40)
-        }
-    }
+    val position by Player.position.collectAsState()
     val at = position + offset
     val active = lyrics.lines.activeIndex(at)
     val list = rememberLazyListState()
