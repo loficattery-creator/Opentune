@@ -298,6 +298,13 @@ private fun QueuePane(nav: TvNav) {
     val queue by nav.player.queue.collectAsState()
     val index by nav.player.currentIndex.collectAsState()
     val state = rememberLazyListState(initialFirstVisibleItemIndex = index.coerceIn(0, (queue.size - 1).coerceAtLeast(0)))
+    // Keep the currently playing row visible as the queue advances, including
+    // when playback moves to the next song without reopening the player screen.
+    LaunchedEffect(index, queue.size) {
+        if (queue.isNotEmpty() && index in queue.indices) {
+            state.animateScrollToItem(index)
+        }
+    }
     if (queue.isEmpty()) { TvNote("The queue is empty."); return }
     LazyColumn(state = state, modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         itemsIndexed(queue, key = { i, s -> "$i:${s.videoId}" }) { i, s ->
